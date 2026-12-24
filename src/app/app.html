@@ -73,7 +73,7 @@
           <h2>About SP Solutions</h2>
           <p>A reputed engineering and service company, providing comprehensive solutions in Electrical, Instrumentation, Mechanical, Power and Renewable Energy sectors.</p>
         </div>
-        <img class="overview-about-image" src="/about-substation.png" alt="Electrical substation equipment and transformers">
+        <img class="overview-about-image" src="/substation-yard-2.jpeg" alt="Electrical substation equipment and transformers">
       </article>
 
       <article id="industries" class="overview-industries">
@@ -143,7 +143,11 @@
         @for (service of services; track service.title) {
           <article class="service-card">
             <div class="service-visual" [attr.data-service]="service.shortTitle">
-              <span class="equipment" [class]="service.imageClass"></span>
+              @if (service.imageSrc) {
+                <img class="service-photo" [src]="service.imageSrc" [alt]="service.title">
+              } @else {
+                <span class="equipment" [class]="service.imageClass"></span>
+              }
             </div>
             <div class="service-content">
               <h3>{{ service.title }}</h3>
@@ -169,7 +173,11 @@
         @for (product of products; track product.title) {
           <article class="product-card">
             <div class="product-visual">
-              <span class="equipment large" [class]="product.imageClass"></span>
+              @if (product.imageSrc) {
+                <img class="product-photo" [src]="product.imageSrc" [alt]="product.title">
+              } @else {
+                <span class="equipment large" [class]="product.imageClass"></span>
+              }
             </div>
             <h3>{{ product.title }}</h3>
             <a href="#contact">Enquire <span aria-hidden="true">-&gt;</span></a>
