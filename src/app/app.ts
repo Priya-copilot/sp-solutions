@@ -6,11 +6,13 @@ interface ServiceItem {
   shortTitle: string;
   description: string;
   imageClass: string;
+  imageSrc?: string;
 }
 
 interface ProductItem {
   title: string;
   imageClass: string;
+  imageSrc?: string;
 }
 
 @Component({
@@ -46,17 +48,17 @@ export class App {
   ];
 
   protected readonly services: ServiceItem[] = [
-    { title: 'Transformer Services', shortTitle: 'TR', description: 'Installation support, maintenance and reliable transformer service solutions.', imageClass: 'transformer' },
-    { title: 'HT & LT Breaker Services', shortTitle: 'CB', description: 'Inspection, servicing and dependable support for HT and LT breaker systems.', imageClass: 'breaker' },
+    { title: 'Transformer Services', shortTitle: 'TR', description: 'Installation support, maintenance and reliable transformer service solutions.', imageClass: 'transformer', imageSrc: '/power-transformer.jpeg' },
+    { title: 'HT & LT Breaker Services', shortTitle: 'CB', description: 'Inspection, servicing and dependable support for HT and LT breaker systems.', imageClass: 'breaker', imageSrc: '/high-voltage-switchgear.jpeg' },
     { title: 'VFD Drive Services', shortTitle: 'VF', description: 'VFD installation, troubleshooting, repair and operational support.', imageClass: 'drive' },
     { title: 'Motor Services & Rewinding', shortTitle: 'MT', description: 'Motor maintenance, repair, rewinding and replacement support.', imageClass: 'motor' },
     { title: 'Electrical Panels & Automation', shortTitle: 'AP', description: 'Panel solutions, control systems and industrial automation support.', imageClass: 'panel' },
-    { title: 'Switchyard & Electrical Works', shortTitle: 'SY', description: 'Electrical works and switchyard services for critical industrial facilities.', imageClass: 'switchyard' },
+    { title: 'Switchyard & Electrical Works', shortTitle: 'SY', description: 'Electrical works and switchyard services for critical industrial facilities.', imageClass: 'switchyard', imageSrc: '/substation-yard-1.jpeg' },
     { title: 'Instrumentation', shortTitle: 'IN', description: 'Instrumentation supply, calibration support and field service assistance.', imageClass: 'instrument' },
     { title: 'Industrial Automation', shortTitle: 'IA', description: 'Automation solutions designed for reliable and efficient plant operation.', imageClass: 'automation' },
     { title: 'Steam Turbine Services', shortTitle: 'ST', description: 'Technical support and service solutions for steam turbine applications.', imageClass: 'turbine' },
     { title: 'Boiler Services', shortTitle: 'BL', description: 'Industrial boiler service support for power, process and utility plants.', imageClass: 'boiler' },
-    { title: 'Electrical & Mechanical Works', shortTitle: 'EM', description: 'Integrated electrical and mechanical works for industrial requirements.', imageClass: 'works' },
+    { title: 'Electrical & Mechanical Works', shortTitle: 'EM', description: 'Integrated electrical and mechanical works for industrial requirements.', imageClass: 'works', imageSrc: '/transformer-installation.jpeg' },
     { title: 'Export Spares', shortTitle: 'EX', description: 'Export supply of mechanical, electrical and instrumentation spares.', imageClass: 'export' },
   ];
 
@@ -70,12 +72,12 @@ export class App {
   ];
 
   protected readonly products: ProductItem[] = [
-    { title: 'Power Transformers', imageClass: 'transformer' },
-    { title: 'HT & LT Switchgear', imageClass: 'breaker' },
+    { title: 'Power Transformers', imageClass: 'transformer', imageSrc: '/power-transformer.jpeg' },
+    { title: 'HT & LT Switchgear', imageClass: 'breaker', imageSrc: '/high-voltage-switchgear.jpeg' },
     { title: 'VFD Drives', imageClass: 'drive' },
     { title: 'Motors', imageClass: 'motor' },
-    { title: 'Control & Automation Panels', imageClass: 'panel' },
-    { title: 'Instrumentation', imageClass: 'instrument' },
+    { title: 'Control & Automation Panels', imageClass: 'panel', imageSrc: '/substation-yard-2.jpeg' },
+    { title: 'Distribution Transformers', imageClass: 'instrument', imageSrc: '/distribution-transformer.jpeg' },
   ];
 
   protected readonly industries = ['Power Plants', 'Cement Plants', 'Sugar Plants', 'Industrial Plants', 'Export Customers'];
