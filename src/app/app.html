@@ -1,0 +1,300 @@
+<header class="site-header">
+  <div class="header-top">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="SP Solutions home" (click)="closeMenu()">
+        <span class="brand-mark">S<span>P</span>S</span>
+        <span class="brand-divider"></span>
+        <span class="brand-copy">
+          <strong>SP Solutions</strong>
+          <small>Powering Industries. Delivering Solutions.</small>
+        </span>
+      </a>
+
+      <div class="header-contact">
+        <a href="tel:+918088856283"><span aria-hidden="true">☎</span> +91 984XX XXXXX</a>
+        <a href="mailto:sp.solutions1929@gmail.com"><span aria-hidden="true">✉</span> spsolutions1929@gmail.com</a>
+        <a href="#contact"><span class="location-pin" aria-hidden="true"></span> G.P.243, Raichur - 584128</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" [class.is-open]="menuOpen()" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      @for (item of navItems; track item.id) {
+        <a [href]="'#' + item.id" (click)="closeMenu()">{{ item.label }}</a>
+      }
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-scene" aria-hidden="true">
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Comprehensive <span>Electrical &amp;<br>Industrial</span> Solutions</h1>
+        <p class="hero-subtitle">Engineering <i></i> Supply <i></i> Services <i></i> Global Support</p>
+        <p class="hero-lead">Trusted partner for Power, Cement, Sugar, Steel, Refinery and Process Industries with end-to-end solutions across India and overseas.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#services">Explore Our Solutions <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="featured-services" aria-labelledby="featured-services-title">
+    <div class="container featured-services-inner">
+      <div class="featured-services-copy">
+        <span class="section-rule"></span>
+        <h2 id="featured-services-title">Our Services</h2>
+        <p>Delivering reliable and efficient solutions across diverse domains.</p>
+        <a class="small-cta" href="#service-details">View All Services <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="featured-services-list">
+        @for (service of featuredServices; track service.title) {
+          <a href="#service-details" class="featured-service">
+            <span class="featured-service-icon" aria-hidden="true">{{ service.icon }}</span>
+            <strong>{{ service.title }}</strong>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="home-overview" aria-label="Company overview">
+    <div class="container overview-grid">
+      <article id="about" class="overview-about">
+        <div>
+          <span class="section-rule"></span>
+          <h2>About SP Solutions</h2>
+          <p>A reputed engineering and service company, providing comprehensive solutions in Electrical, Instrumentation, Mechanical, Power and Renewable Energy sectors.</p>
+        </div>
+        <img class="overview-about-image" src="/about-substation.png" alt="Electrical substation equipment and transformers">
+      </article>
+
+      <article id="industries" class="overview-industries">
+        <span class="section-rule"></span>
+        <h2>Industries We Serve</h2>
+        <div class="overview-tags">
+          @for (industry of industries; track industry) {
+            <span>{{ industry }}</span>
+          }
+          <span>Refinery &amp; Process</span>
+        </div>
+      </article>
+
+      <article id="global-presence" class="overview-global">
+        <span class="section-rule"></span>
+        <h2>Our Global Presence</h2>
+        <div class="overview-global-content">
+          <div class="overview-map" aria-hidden="true"><span>●</span></div>
+          <ul>
+            @for (country of countries; track country) {
+              <li>{{ country }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="assurance-section">
+    <div class="container assurance-grid">
+      <div><strong>Trusted Partner</strong><span>Long-term support</span></div>
+      <div><strong>Quality</strong><span>Assurance</span></div>
+      <div><strong>On-Time</strong><span>Delivery</span></div>
+      <div><strong>Global</strong><span>Reach</span></div>
+    </div>
+  </section>
+
+  <section id="clients" class="strength-section">
+    <div class="container">
+      <div class="strength-heading">
+        <p class="section-kicker light">Our Clients</p>
+        <h2>Why clients choose us</h2>
+      </div>
+      <div class="strength-grid">
+        @for (item of strengths; track item.title) {
+          <article class="strength-card">
+            <span class="strength-icon">{{ item.icon }}</span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="service-details" class="section services-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">What We Do</p>
+          <h2>Our Services</h2>
+        </div>
+        <p>Complete engineering support across electrical, mechanical, instrumentation, automation, turbine and boiler applications.</p>
+      </div>
+
+      <div class="services-grid">
+        @for (service of services; track service.title) {
+          <article class="service-card">
+            <div class="service-visual" [attr.data-service]="service.shortTitle">
+              <span class="equipment" [class]="service.imageClass"></span>
+            </div>
+            <div class="service-content">
+              <h3>{{ service.title }}</h3>
+              <p>{{ service.description }}</p>
+              <a href="#contact" [attr.aria-label]="'Request quote for ' + service.title">Request Service <span aria-hidden="true">-&gt;</span></a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section products-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Industrial Portfolio</p>
+          <h2>Our Products</h2>
+        </div>
+        <p>Core products and assemblies for dependable industrial equipment and plant operations.</p>
+      </div>
+      <div class="products-grid">
+        @for (product of products; track product.title) {
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="equipment large" [class]="product.imageClass"></span>
+            </div>
+            <h3>{{ product.title }}</h3>
+            <a href="#contact">Enquire <span aria-hidden="true">-&gt;</span></a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="industries-section">
+    <div class="container industries-inner">
+      <div>
+        <p class="section-kicker light">Industries We Serve</p>
+        <h2>Supporting critical industrial operations</h2>
+      </div>
+      <div class="industry-list">
+        @for (industry of industries; track industry) {
+          <span>{{ industry }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="exports" class="section export-section">
+    <div class="container export-grid">
+      <div class="export-copy">
+        <p class="section-kicker">Global Supply</p>
+        <h2>Export Services</h2>
+        <p class="export-lead">Reliable mechanical, electrical and instrumentation spares across the globe.</p>
+        <ul class="export-list">
+          <li>Mechanical, electrical and instrumentation spares</li>
+          <li>Reliable global sourcing and supply</li>
+          <li>On-time delivery</li>
+          <li>Competitive pricing and dedicated support</li>
+        </ul>
+      </div>
+
+      <div class="export-map" role="img" aria-label="SP Solutions export footprint">
+        <div class="map-grid"></div>
+        <div class="route route-one"></div>
+        <div class="route route-two"></div>
+        <span class="map-point raichur">IN</span>
+        @for (country of countries; track country; let i = $index) {
+          <span class="map-point country-point" [style.--point]="i">{{ country.slice(0, 2) }}</span>
+        }
+      </div>
+    </div>
+    <div class="container country-strip">
+      @for (country of countries; track country) {
+        <span>{{ country }}</span>
+      }
+      <span class="more">and more</span>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact-section">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <p class="section-kicker light">Start a Conversation</p>
+        <h2>Partnering in your growth with trusted technology</h2>
+        <p>Contact SP Solutions for transformer, automation, turbine, boiler, instrumentation and industrial export requirements.</p>
+        <div class="contact-details">
+          <a href="tel:+918088856283"><span>P</span><div><small>Phone</small><b>+91 8088856283</b></div></a>
+          <a href="tel:+918971070801"><span>P</span><div><small>Alternate</small><b>+91 8971070801</b></div></a>
+          <a href="mailto:sp.solutions1929@gmail.com"><span>E</span><div><small>Email</small><b>sp.solutions1929@gmail.com</b></div></a>
+          <div><span>A</span><div><small>Address</small><b>G.P. 243, Raichur - 584128, Karnataka</b></div></div>
+        </div>
+      </div>
+
+      <form class="contact-form" (ngSubmit)="submitEnquiry()" #enquiryForm="ngForm">
+        <div class="form-heading">
+          <div>
+            <p>Send an enquiry</p>
+            <h3>How can we help?</h3>
+          </div>
+          <span>* Required</span>
+        </div>
+        <div class="form-grid">
+          <label>Full Name *<input name="name" [(ngModel)]="form.name" required autocomplete="name"></label>
+          <label>Company<input name="company" [(ngModel)]="form.company" autocomplete="organization"></label>
+          <label>Phone Number *<input name="phone" [(ngModel)]="form.phone" required inputmode="tel" autocomplete="tel"></label>
+          <label>Email Address<input name="email" [(ngModel)]="form.email" type="email" autocomplete="email"></label>
+          <label>Service Required *
+            <select name="service" [(ngModel)]="form.service" required>
+              <option value="" disabled>Select a service</option>
+              @for (service of services; track service.title) { <option [value]="service.title">{{ service.title }}</option> }
+            </select>
+          </label>
+          <label>Country<input name="country" [(ngModel)]="form.country" autocomplete="country-name"></label>
+          <label class="full">Message *<textarea name="message" [(ngModel)]="form.message" required rows="5"></textarea></label>
+        </div>
+        <button class="button button-primary form-submit" type="submit">Submit Enquiry</button>
+        @if (formStatus()) { <p class="form-status" role="status">{{ formStatus() }}</p> }
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark">S<span>P</span>S</span>
+        <span class="brand-copy"><strong>SP SOLUTIONS</strong><small>Engineering &amp; Exports</small></span>
+      </a>
+      <p>Powering reliability and delivering complete industrial engineering solutions.</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      @for (item of navItems; track item.id) { <a [href]="'#' + item.id">{{ item.label }}</a> }
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="tel:+918088856283">+91 8088856283</a>
+      <a href="tel:+918971070801">+91 8971070801</a>
+      <a href="mailto:sp.solutions1929@gmail.com">sp.solutions1929@gmail.com</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>Copyright 2026 SP Solutions. All rights reserved.</span>
+    <a href="/SP-Solutions-Brochure.pdf" target="_blank" rel="noopener">View Brochure</a>
+  </div>
+</footer>
+
+<div class="mobile-actions" aria-label="Quick contact actions">
+  <a href="tel:+918088856283">Call Now</a>
+  <a href="#contact">Get a Quote</a>
+</div>
