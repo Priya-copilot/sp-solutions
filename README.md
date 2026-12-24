@@ -1,15 +1,47 @@
 # SP Solutions Website
 
-A responsive static website for SP Solutions, built with Angular 21.
+A responsive Angular 21 website for SP Solutions that presents electrical,
+mechanical, instrumentation, automation, turbine, boiler and export services
+for industrial customers.
 
-## Development
+## Prerequisites
+
+- Node.js 20.19+ or 22.12+
+- npm
+- Windows PowerShell or another compatible terminal
+
+## Install
+
+From the repository root:
 
 ```powershell
 npm.cmd install
+```
+
+For a clean install from `package-lock.json`:
+
+```powershell
+npm.cmd ci
+```
+
+## Run locally
+
+```powershell
 npm.cmd start
 ```
 
-## Production build
+Open `http://localhost:4200/`. The development server reloads automatically
+when source files change.
+
+To use another port:
+
+```powershell
+npm.cmd start -- --port 4201
+```
+
+## Build
+
+Create a production build:
 
 ```powershell
 npm.cmd run build
@@ -17,60 +49,27 @@ npm.cmd run build
 
 The deployable static output is written to `dist/sp-solutions/browser`.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
+Create a development build and watch for changes:
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
+```powershell
+npm.cmd run watch
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Test
 
-## Code scaffolding
+Run the configured Vitest-based test runner:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+npm.cmd test
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Project structure
 
-```bash
-ng generate --help
-```
+- `src/app/app.ts` - application data and enquiry behavior
+- `src/app/app.html` - page sections and template
+- `src/app/app.scss` - application styles
+- `src/styles.scss` - global styles
+- `public/` - static images, favicon and brochure assets
+- `angular.json` - Angular build and development-server configuration
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This project uses Angular 21.2 and the Angular CLI application builder.
