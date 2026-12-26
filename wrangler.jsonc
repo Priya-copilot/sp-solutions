@@ -3,7 +3,7 @@
   "name": "sp-solutions",
   "compatibility_date": "2026-12-26",
   "assets": {
-    "directory": "./dist/sp-solutions",
+    "directory": "./dist/sp-solutions/browser",
     "not_found_handling": "single-page-application"
   }
 }
