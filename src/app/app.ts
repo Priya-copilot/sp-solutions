@@ -48,18 +48,17 @@ export class App {
   ];
 
   protected readonly services: ServiceItem[] = [
-    { title: 'Transformer Services', shortTitle: 'TR', description: 'Installation support, maintenance and reliable transformer service solutions.', imageClass: 'transformer', imageSrc: '/power-transformer.jpeg' },
-    { title: 'HT & LT Breaker Services', shortTitle: 'CB', description: 'Inspection, servicing and dependable support for HT and LT breaker systems.', imageClass: 'breaker', imageSrc: '/high-voltage-switchgear.jpeg' },
-    { title: 'VFD Drive Services', shortTitle: 'VF', description: 'VFD installation, troubleshooting, repair and operational support.', imageClass: 'drive' },
-    { title: 'Motor Services & Rewinding', shortTitle: 'MT', description: 'Motor maintenance, repair, rewinding and replacement support.', imageClass: 'motor' },
-    { title: 'Electrical Panels & Automation', shortTitle: 'AP', description: 'Panel solutions, control systems and industrial automation support.', imageClass: 'panel' },
-    { title: 'Switchyard & Electrical Works', shortTitle: 'SY', description: 'Electrical works and switchyard services for critical industrial facilities.', imageClass: 'switchyard', imageSrc: '/substation-yard-1.jpeg' },
-    { title: 'Instrumentation', shortTitle: 'IN', description: 'Instrumentation supply, calibration support and field service assistance.', imageClass: 'instrument' },
-    { title: 'Industrial Automation', shortTitle: 'IA', description: 'Automation solutions designed for reliable and efficient plant operation.', imageClass: 'automation' },
-    { title: 'Steam Turbine Services', shortTitle: 'ST', description: 'Technical support and service solutions for steam turbine applications.', imageClass: 'turbine' },
-    { title: 'Boiler Services', shortTitle: 'BL', description: 'Industrial boiler service support for power, process and utility plants.', imageClass: 'boiler' },
-    { title: 'Electrical & Mechanical Works', shortTitle: 'EM', description: 'Integrated electrical and mechanical works for industrial requirements.', imageClass: 'works', imageSrc: '/transformer-installation.jpeg' },
-    { title: 'Export Spares', shortTitle: 'EX', description: 'Export supply of mechanical, electrical and instrumentation spares.', imageClass: 'export' },
+    { title: 'Electrical Engineering & EPC', shortTitle: 'EE', description: 'Electrical engineering and EPC support for industrial power systems. Our capabilities cover HT/LT systems, transformers, switchgear, protection systems, relay testing, VFDs, motors, electrical panels and plant electrical infrastructure.', imageClass: 'transformer', imageSrc: '/power-transformer.jpeg' },
+    { title: 'Instrumentation & Industrial Automation', shortTitle: 'IA', description: 'Engineering and technical assistance for field instrumentation, PLC, SCADA and DCS systems, industrial control systems, panel solutions, calibration support and automation.', imageClass: 'instrument' },
+    { title: 'Mechanical & Power Plant Services', shortTitle: 'MP', description: 'Mechanical and power plant technical services across steam turbines, generators, fuel handling and ash handling systems, including installation, maintenance and technical support.', imageClass: 'motor' },
+    { title: 'Solar EPC Solutions', shortTitle: 'SE', description: 'Integrated solar EPC capabilities for ground-mounted solar plants and renewable energy projects, including engineering, procurement, installation and commissioning.', imageClass: 'works' },
+    { title: 'Industrial Spares & Equipment Supply', shortTitle: 'IS', description: 'Sourcing and supply of genuine and technically compatible industrial spares for boilers, ESP, turbines, generators, gearboxes, electrical, instrumentation and automation systems, for domestic and international customers.', imageClass: 'export' },
+    { title: 'Boiler, ESP, Turbine & Generator Services', shortTitle: 'BT', description: 'Services and technical support for industrial boilers, electrostatic precipitators (ESP), steam turbines and generators. Support for maintenance, retrofits and reliable plant operation.', imageClass: 'boiler' },
+    { title: 'Switchyard & Substation EPC', shortTitle: 'SY', description: 'Electrical infrastructure support for 11 kV to 110 kV substations, switchyard works, protection systems, installation, testing and commissioning.', imageClass: 'switchyard', imageSrc: '/substation-yard-1.jpeg' },
+    { title: 'Erection, Testing & Commissioning', shortTitle: 'TC', description: 'Skilled support for industrial equipment erection, electrical and mechanical installation, testing and commissioning as part of the project lifecycle.', imageClass: 'works', imageSrc: '/transformer-installation.jpeg' },
+    { title: 'Operation & Maintenance (O&M)', shortTitle: 'OM', description: 'Technical maintenance and operational support for industrial electrical, instrumentation, automation and mechanical systems.', imageClass: 'automation' },
+    { title: 'Industrial Manpower & Technical Support', shortTitle: 'MS', description: 'Skilled and experienced engineering manpower for industrial projects, planned shutdowns, maintenance, installation and commissioning activities.', imageClass: 'panel' },
+    { title: 'Retrofitting, Modernization & Troubleshooting', shortTitle: 'RM', description: 'Technical assistance with plant equipment modernization, retrofitting and troubleshooting, aimed at improving operational efficiency, performance and reliability.', imageClass: 'drive' },
   ];
 
   protected readonly strengths = [
@@ -80,7 +79,7 @@ export class App {
     { title: 'Distribution Transformers', imageClass: 'instrument', imageSrc: '/distribution-transformer.jpeg' },
   ];
 
-  protected readonly industries = ['Power Plants', 'Cement Plants', 'Sugar Plants', 'Industrial Plants', 'Export Customers'];
+  protected readonly industries = ['Power', 'Solar', 'Sugar', 'Cement', 'Steel', 'Refinery', 'Petrochemical', 'Process Industries'];
   protected readonly countries = ['Thailand', 'Kenya', 'Philippines', 'Uganda', 'Vietnam'];
 
   protected readonly form = {
