@@ -2,8 +2,16 @@
 {
   "name": "sp-solutions",
   "compatibility_date": "2026-12-26",
+  "main": "./worker.ts",
   "assets": {
     "directory": "./dist/sp-solutions/browser",
     "not_found_handling": "single-page-application"
+  },
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
+  "vars": {
+    "ENQUIRY_TO": "sp.solutions1929@gmail.com",
+    "ENQUIRY_FROM": "noreply@sp-solutions.com"
   }
 }

@@ -82,7 +82,7 @@ export class App {
   protected readonly industries = ['Power', 'Solar', 'Sugar', 'Cement', 'Steel', 'Refinery', 'Petrochemical', 'Process Industries'];
   protected readonly countries = ['Thailand', 'Kenya', 'Philippines', 'Uganda', 'Vietnam'];
 
-  protected readonly form = {
+  protected form = {
     name: '',
     company: '',
     phone: '',
@@ -100,18 +100,38 @@ export class App {
     this.menuOpen.set(false);
   }
 
-  protected submitEnquiry(): void {
+  protected async submitEnquiry(): Promise<void> {
     if (!this.form.name || !this.form.phone || !this.form.service || !this.form.message) {
       this.formStatus.set('Please complete the required fields.');
       return;
     }
 
-    const subject = encodeURIComponent(`Website enquiry - ${this.form.service}`);
-    const body = encodeURIComponent(
-      `Name: ${this.form.name}\nCompany: ${this.form.company || '-'}\nPhone: ${this.form.phone}\nEmail: ${this.form.email || '-'}\nCountry: ${this.form.country || '-'}\nService: ${this.form.service}\n\nMessage:\n${this.form.message}`,
-    );
+    this.formStatus.set('Sending your enquiry...');
 
-    this.formStatus.set('Opening your email application...');
-    window.location.href = `mailto:sp.solutions1929@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(this.form),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Unable to send your enquiry.');
+      }
+
+      this.formStatus.set('Your enquiry was sent successfully.');
+      this.form = {
+        name: '',
+        company: '',
+        phone: '',
+        email: '',
+        service: '',
+        country: '',
+        message: '',
+      };
+    } catch (error) {
+      this.formStatus.set(error instanceof Error ? error.message : 'Unable to send your enquiry.');
+    }
   }
 }
