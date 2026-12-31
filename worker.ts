@@ -103,7 +103,7 @@ export default {
 
     try {
       await env.EMAIL.send({
-        to: env.ENQUIRY_TO || "sp.solutions1929@gmail.com",
+        to: env.ENQUIRY_TO || "vignanapriya93@gmail.com",
         from: env.ENQUIRY_FROM,
         replyTo: email !== "-" ? email : undefined,
         subject,
